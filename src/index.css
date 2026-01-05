@@ -140,6 +140,145 @@
       @apply text-gray-100 font-medium text-base;
     }
   }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .modal-content {
+    @apply relative w-full max-w-4xl max-h-[90vh] mx-4 bg-dark-100 rounded-2xl overflow-hidden shadow-2xl;
+    animation: slideUp 0.3s ease-out;
+    overflow-y: auto;
+  }
+
+  .modal-close {
+    @apply absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center bg-black/50 hover:bg-black/70 rounded-full text-white text-3xl font-light transition-colors cursor-pointer;
+  }
+
+  .modal-backdrop {
+    @apply relative w-full h-64 overflow-hidden;
+    
+    & img {
+      @apply w-full h-full object-cover;
+    }
+  }
+
+  .modal-backdrop-overlay {
+    @apply absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-dark-100;
+  }
+
+  .modal-body {
+    @apply flex flex-col md:flex-row gap-6 p-6;
+  }
+
+  .modal-loading {
+    @apply flex items-center justify-center w-full min-h-[400px];
+  }
+
+  .modal-poster {
+    @apply flex-shrink-0;
+    
+    & img {
+      @apply w-full max-w-[200px] md:max-w-[300px] rounded-lg object-cover;
+    }
+  }
+
+  .modal-info {
+    @apply flex-1 flex flex-col gap-4;
+  }
+
+  .modal-info h2 {
+    @apply text-3xl md:text-4xl font-bold text-white mb-2;
+  }
+
+  .modal-tagline {
+    @apply text-lg text-gray-100 italic;
+  }
+
+  .modal-meta {
+    @apply flex flex-row items-center flex-wrap gap-2;
+  }
+
+  .modal-meta .rating {
+    @apply flex flex-row items-center gap-1;
+  }
+
+  .modal-meta .rating img {
+    @apply size-5 object-contain;
+  }
+
+  .modal-meta .rating p {
+    @apply font-bold text-lg text-white;
+  }
+
+  .modal-meta span {
+    @apply text-sm text-gray-100;
+  }
+
+  .modal-meta .lang {
+    @apply uppercase text-gray-100 font-medium text-base;
+  }
+
+  .modal-meta .year {
+    @apply text-gray-100 font-medium text-base;
+  }
+
+  .modal-meta .runtime {
+    @apply text-gray-100 font-medium text-base;
+  }
+
+  .modal-genres {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .genre-tag {
+    @apply px-3 py-1 bg-light-100/10 text-light-100 rounded-full text-sm font-medium;
+  }
+
+  .modal-overview {
+    @apply mt-2;
+    
+    & h3 {
+      @apply text-xl font-bold text-white mb-2;
+    }
+    
+    & p {
+      @apply text-gray-100 leading-relaxed;
+    }
+  }
+
+  .modal-details {
+    @apply mt-4 space-y-4;
+  }
+
+  .detail-section {
+    @apply space-y-2;
+    
+    & h4 {
+      @apply text-lg font-bold text-white;
+    }
+  }
+
+  .production-companies {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .company-name {
+    @apply px-3 py-1 bg-light-100/5 text-gray-100 rounded-lg text-sm;
+  }
+
+  .box-office {
+    @apply space-y-1;
+    
+    & p {
+      @apply text-gray-100;
+      
+      & strong {
+        @apply text-white;
+      }
+    }
+  }
 }
 
 @utility text-gradient {
@@ -158,5 +297,25 @@
 
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

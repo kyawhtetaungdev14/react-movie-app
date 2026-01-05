@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import Search from './components/Search'
 import Spinner from './components/Spinner';
 import MovieCard from './components/MovieCard';
+import MovieDetailModal from './components/MovieDetailModal';
 import { useDebounce } from 'react-use';
 import { getTrendingMovies, updateSearchCount } from './appwrite';
 
@@ -23,13 +24,10 @@ const App = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [debouncedSearchTerm, setdebouncedSearchTerm] = useState('')
   const [trendingMovies, setTrendingMovies] = useState([]);
-
-  useEffect(() => {
-    const fetchTrendingMovies = async () => {
-      const movies = await getTrendingMovies();
-      setTrendingMovies(movies);
-    }
-  }, []);
+  const [selectedMovie, setSelectedMovie] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [movieDetails, setMovieDetails] = useState(null);
+  const [isLoadingDetails, setIsLoadingDetails] = useState(false);
 
   useDebounce(() => {
     setdebouncedSearchTerm(searchTerm);
@@ -90,6 +88,37 @@ const App = () => {
     loadTrendingMovies();
   }, []);
 
+  const fetchMovieDetails = async (movieId) => {
+    setIsLoadingDetails(true);
+    try {
+      const endpoint = `${API_BASE_URL}/movie/${movieId}`;
+      const response = await fetch(endpoint, API_OPTIONS);
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch movie details');
+      }
+
+      const data = await response.json();
+      setMovieDetails(data);
+    } catch (error) {
+      console.error(`Error fetching movie details: ${error}`);
+    } finally {
+      setIsLoadingDetails(false);
+    }
+  };
+
+  const handleMovieClick = (movie) => {
+    setSelectedMovie(movie);
+    setIsModalOpen(true);
+    fetchMovieDetails(movie.id);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedMovie(null);
+    setMovieDetails(null);
+  };
+
   return (
     <main>
       <div className="wrapper">
@@ -124,13 +153,24 @@ const App = () => {
           ) : (
             <ul>
               {movieList.map(movie => (
-                <MovieCard key={movie.id} movie={movie} />
+                <MovieCard 
+                  key={movie.id} 
+                  movie={movie} 
+                  onClick={() => handleMovieClick(movie)}
+                />
               ))}
             </ul>
           )
           }
         </section>
       </div>
+
+      <MovieDetailModal
+        movie={movieDetails || selectedMovie}
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        isLoading={isLoadingDetails}
+      />
     </main>
   )
 }
